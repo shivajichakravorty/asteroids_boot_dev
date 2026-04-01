@@ -1,4 +1,6 @@
 import os
+
+from player import Player
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 from logger import log_state
 from constants import *
@@ -12,6 +14,8 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
     dt = 0
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+
 
     while True:
         for event in pygame.event.get():
@@ -20,10 +24,15 @@ def main():
                 return
             pass
         screen.fill((0, 0, 0))
+        pygame.key.get_pressed()
+        player.update(dt)
+        player.draw(screen)
+
         pygame.display.flip()
         log_state()
         clock.tick(60)
         dt = clock.tick(60) / 1000.0
+
         
 
 
