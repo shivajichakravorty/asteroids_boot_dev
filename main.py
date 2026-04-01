@@ -1,10 +1,12 @@
 import os
 
+from asteroid import Asteroid
 from player import Player
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 from logger import log_state
 from constants import *
 import pygame
+from asteroidfield import AsteroidField
 
 def main():
     print("Starting Asteroids")
@@ -18,7 +20,10 @@ def main():
     drawable = pygame.sprite.Group()
     Player.containers = (updatable, drawable)
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
-
+    asteroids = pygame.sprite.Group()
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = (updatable,)
+    asteroid_field = AsteroidField()
 
     while True:
         for event in pygame.event.get():
