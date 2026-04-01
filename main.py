@@ -3,6 +3,7 @@ import sys
 
 from asteroid import Asteroid
 from player import Player
+from shot import Shot
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 from logger import log_state
 from constants import *
@@ -20,10 +21,12 @@ def main():
     dt = 0
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
     Player.containers = (updatable, drawable)
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     asteroids = pygame.sprite.Group()
     Asteroid.containers = (asteroids, updatable, drawable)
+    Shot.containers = (shots, updatable, drawable)
     AsteroidField.containers = (updatable,)
     asteroid_field = AsteroidField()
 
